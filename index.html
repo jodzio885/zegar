@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 id="zegar"></h1>
+
+
+    <script>
+        const date_uro = new Date("2025-04-10");
+        document.write('Moje ostatnie urodziny: ', date_uro, '<br>'); 
+
+        const date_today = new Date();
+        document.write('Dziejsza data to: ', date_today, '<br>' );
+
+        const zostalo = date_today - date_uro;
+
+        const date_zostalo = zostalo /86400000;
+        document.write('moje urodziny były ', Math.round(date_zostalo), ' dni temu');
+
+        
+    
+         
+        function zegar(){
+            const data = new Date();
+            const godzina = data.getHours();
+            const min = data.getMinutes();
+            const sek = data.getSeconds();
+            
+            const czas = `${godzina < 10 ? '0' : ''}${godzina}:${min < 10 ? '0' : ''}${min}:${sek < 10 ? '0' : ''}${sek}`;
+            
+            document.getElementById("zegar").textContent = czas;
+        
+        }
+        setInterval(zegar, 1000);
+        zegar();
+    </script>  
+</body>
+</html>
